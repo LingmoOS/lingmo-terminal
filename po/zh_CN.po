@@ -207,3 +207,9 @@ msgstr "要粘贴此行并按回车吗？"
 #: lingmo-terminal.desktop
 msgid "Terminal"
 msgstr "终端"
+
+msgid "Un-named Color Scheme"
+msgstr "未命名配色方案"
+
+msgid "Accessible Color Scheme"
+msgstr "无障碍配色方案"

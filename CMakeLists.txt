@@ -29,7 +29,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE terminal-view)
 
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
-lingmo_add_translations(lingmo-terminal SOURCES src DESKTOP_FILES lingmo-terminal.desktop)
+lingmo_add_translations(lingmo-terminal SOURCES src qmltermwidget/lib DESKTOP_FILES lingmo-terminal.desktop)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/lingmo-terminal.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 
 if(BUILD_TESTING)
