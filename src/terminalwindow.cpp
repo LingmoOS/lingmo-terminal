@@ -348,6 +348,8 @@ TerminalWindow::TerminalWindow(Windows& windows, TerminalSettings& settings, Opt
 
     m_connections.push_back(m_settings.changed.connect([this] { applySettings(); }));
     m_connections.push_back(Application::instance()->languageChanged.connect([this] { retranslate(); }));
+    if (auto* bus = Application::instance()->sessionBus())
+        m_globalMenu = std::make_unique<GlobalMenu>(bus, [this] { return menuEntries(); });
     applySettings();
 
     if (options.detachedPage) {
@@ -478,6 +480,33 @@ void TerminalWindow::updateTitle()
     if (m_currentIndex >= 0 && tabBar->currentIndex() != m_currentIndex)
         tabBar->setCurrentIndex(m_currentIndex);
     m_headerContent->requestLayout();
+    if (m_globalMenu)
+        m_globalMenu->update();
+}
+
+std::vector<GlobalMenu::Entry> TerminalWindow::menuEntries() const
+{
+    using Entry = GlobalMenu::Entry;
+    TerminalPage* page = currentPage();
+    auto action = [](std::string label, std::function<void()> callback) {
+        Entry entry; entry.label = std::move(label); entry.action = std::move(callback); return entry;
+    };
+    Entry file; file.label = tr("File");
+    file.children = {action(tr("New Tab"), [this] { const_cast<TerminalWindow*>(this)->openNewTab(); }),
+                     action(tr("New Window"), [this] { const_cast<TerminalWindow*>(this)->newWindow(); }),
+                     Entry {.separator = true}, action(tr("Close Window"), [this] { const_cast<TerminalWindow*>(this)->close(); })};
+    Entry edit; edit.label = tr("Edit");
+    if (page) {
+        edit.children = {action(tr("Copy"), [page] { page->terminal()->copyClipboard(); }),
+                         action(tr("Paste"), [page] { page->terminal()->pasteClipboard(); }),
+                         action(tr("Select All"), [page] { page->terminal()->selectAll(); }),
+                         Entry {.separator = true}, action(tr("Find…"), [page] { page->openFind(); }),
+                         action(tr("Clear Scrollback"), [page] { page->session().clearScrollback(); })};
+    }
+    Entry view; view.label = tr("View");
+    view.children = {action(isFullScreen() ? tr("Exit Full Screen") : tr("Full Screen"), [this] { const_cast<TerminalWindow*>(this)->toggleFullScreen(); }),
+                     action(tr("Settings"), [this] { const_cast<TerminalWindow*>(this)->showSettings(); })};
+    return {std::move(file), std::move(edit), std::move(view)};
 }
 
 TerminalPage* TerminalWindow::currentPage() const

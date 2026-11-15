@@ -1,3 +1,9 @@
+lingmo-terminal (5.0.2+lingmo5u1) unstable; urgency=medium
+
+  * Export terminal actions to the global status bar menu.
+
+ -- Lingmo OS Team <team@lingmo.org>  Mon, 16 Nov 2026 12:00:00 +0800
+
 lingmo-terminal (5.0.1+lingmo5u2) unstable; urgency=medium
 
   * i18n: include terminal color scheme translations.

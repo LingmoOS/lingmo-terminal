@@ -16,6 +16,7 @@ add_subdirectory(qmltermwidget)
 
 add_executable(${PROJECT_NAME}
     src/findbar.cpp
+    src/globalmenu.cpp
     src/main.cpp
     src/processhelper.cpp
     src/settingsdialog.cpp

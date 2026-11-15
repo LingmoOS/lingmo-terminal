@@ -26,6 +26,7 @@ class WindowHeader;
 }
 
 #include "terminalpage.h"
+#include "globalmenu.h"
 
 class SettingsDialog;
 class TerminalSettings;
@@ -115,6 +116,7 @@ private:
     void showPage(int index);
     int indexOfPage(const TerminalPage* page) const;
     void finishClose();
+    std::vector<GlobalMenu::Entry> menuEntries() const;
 
     Windows& m_windows;
     TerminalSettings& m_settings;
@@ -152,6 +154,7 @@ private:
     bool m_detaching = false;
     bool m_incoming = false;
     std::unique_ptr<Lingmo::ui::Menu> m_tabMenu;
+    std::unique_ptr<GlobalMenu> m_globalMenu;
     int m_tabMenuIndex = -1;
 
     std::vector<Lingmo::base::Subscription> m_connections;
